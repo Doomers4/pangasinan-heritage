@@ -6,7 +6,9 @@
 | **Student Name** | Arron Paul V. Opiana (BSIT 4-1 · C334–C335) |
 | **Selected Framework** | Next.js 14 (App Router) with React 18 |
 
-**Live Website:** https://GITHUB_USERNAME.github.io/pangasinan-heritage/
+**Live Website:** https://doomers4.github.io/pangasinan-heritage/
+
+**Repository:** https://github.com/Doomers4/pangasinan-heritage
 
 
 A mobile-first, accessible (WCAG 2.1 AA), statically exported website built with
