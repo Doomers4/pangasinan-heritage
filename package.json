@@ -1,0 +1,27 @@
+{
+  "name": "pangasinan-heritage-showcase",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Pangasinan Heritage Digital Showcase - a mobile-first, accessible, statically exported Next.js 14 site.",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "preview": "serve out",
+    "lint": "next lint",
+    "images": "node scripts/optimize-images.mjs"
+  },
+  "engines": {
+    "node": ">=18.17"
+  },
+  "dependencies": {
+    "next": "^14.2.35",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "eslint": "^8.57.1",
+    "eslint-config-next": "^14.2.35",
+    "serve": "^14.2.8",
+    "sharp": "^0.35.6"
+  }
+}

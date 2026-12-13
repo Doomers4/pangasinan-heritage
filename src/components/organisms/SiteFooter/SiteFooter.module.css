@@ -1,0 +1,51 @@
+.footer {
+  margin-top: var(--space-8);
+  background: var(--color-sea-900);
+  color: var(--color-white);
+  padding-block: var(--space-7);
+}
+
+/* The default blue focus ring is too dark on sea-900; sun-400 gives 6.83:1. */
+.footer :focus-visible {
+  outline-color: var(--color-sun-400);
+}
+
+.inner {
+  display: grid;
+  gap: var(--space-5);
+}
+
+@media (min-width: 40rem) {
+  .inner {
+    grid-template-columns: 2fr 1fr;
+    align-items: start;
+  }
+}
+
+.title {
+  font-family: var(--font-serif);
+  font-size: var(--text-lg);
+  font-weight: 700;
+}
+
+.note {
+  margin-top: var(--space-2);
+  color: var(--color-sea-100);
+  font-size: var(--text-sm);
+  max-width: 52ch;
+}
+
+.links {
+  display: grid;
+  gap: var(--space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap-target);
+  color: var(--color-white);
+}

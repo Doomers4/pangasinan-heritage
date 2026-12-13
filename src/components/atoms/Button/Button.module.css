@@ -1,0 +1,56 @@
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: var(--tap-target);
+  border: 2px solid transparent;
+  border-radius: var(--radius-pill);
+  font: inherit;
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button { transition: none; }
+}
+
+.button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+/* Variants */
+.primary {
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+}
+.primary:hover:not(:disabled) { background: var(--color-sea-900); }
+
+.secondary {
+  background: transparent;
+  color: var(--color-primary);
+  border-color: currentColor;
+}
+.secondary:hover:not(:disabled) { background: var(--color-sea-100); }
+
+.ghost {
+  background: transparent;
+  color: var(--color-primary);
+}
+.ghost:hover:not(:disabled) { background: var(--color-sea-100); }
+
+/* Sizes (all keep the 44px minimum height) */
+.sm { padding: var(--space-2) var(--space-4); font-size: var(--text-sm); }
+.md { padding: var(--space-2) var(--space-5); font-size: var(--text-base); }
+.lg { padding: var(--space-3) var(--space-6); font-size: var(--text-lg); min-height: 3.25rem; }
+
+/* Full width on phones only: easier to tap with a thumb,
+   but returns to its natural width from tablet up. */
+.fullWidth { width: 100%; }
+@media (min-width: 40rem) {
+  .fullWidth { width: auto; }
+}

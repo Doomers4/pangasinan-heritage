@@ -1,0 +1,10 @@
+.explorer {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.count {
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+  margin-bottom: calc(var(--space-2) * -1);
+}

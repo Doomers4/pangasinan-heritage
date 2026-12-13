@@ -1,0 +1,5 @@
+.icon {
+  flex-shrink: 0; /* never squash an icon inside a flex row */
+  display: inline-block;
+  vertical-align: middle;
+}

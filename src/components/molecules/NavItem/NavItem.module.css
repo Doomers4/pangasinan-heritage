@@ -1,0 +1,49 @@
+/*
+ * Responsive logic: the item itself is layout-agnostic.
+ *   In the mobile menu it fills the full row (big 48px tap target, left aligned).
+ *   In the desktop bar it shrinks to its content width.
+ * The parent (Header Navigation) decides the direction; the item only reacts.
+ */
+.item {
+  list-style: none;
+}
+
+.link {
+  position: relative; /* anchor for the active underline */
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 3rem;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-sm);
+  color: var(--color-heading);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.link:hover {
+  background: var(--color-sea-100);
+}
+
+/* Active state: colour + a separate underline bar (a straight bar, so it does not
+   bend around the link's rounded corners like a border-bottom would). */
+.active {
+  color: var(--color-coral-700);
+}
+
+.active::after {
+  content: "";
+  position: absolute;
+  left: var(--space-3);
+  right: var(--space-3);
+  bottom: 0;
+  height: 3px;
+  border-radius: 2px;
+  background: currentColor;
+}
+
+@media (min-width: 48rem) {
+  .link {
+    min-height: var(--tap-target);
+  }
+}

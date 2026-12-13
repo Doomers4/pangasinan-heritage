@@ -1,0 +1,9 @@
+.inner {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.head {
+  display: grid;
+  gap: var(--space-3);
+}

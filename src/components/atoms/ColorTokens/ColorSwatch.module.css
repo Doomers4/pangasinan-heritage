@@ -1,0 +1,30 @@
+.swatch {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: var(--color-surface);
+}
+
+.chip {
+  height: 4.5rem;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.caption {
+  display: grid;
+  gap: 2px;
+  padding: var(--space-3);
+  font-size: var(--text-sm);
+}
+
+.name {
+  font-weight: 700;
+  color: var(--color-heading);
+  word-break: break-all;
+}
+
+.value { font-family: ui-monospace, Consolas, monospace; }
+.usage { color: var(--color-text); }
+.contrast { color: var(--color-text-muted); }

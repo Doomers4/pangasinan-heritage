@@ -1,0 +1,90 @@
+/*
+ * Responsive logic (breakpoint 48rem / 768px):
+ *   < 48rem : brand + "Menu" button in one row. The nav is display:none until
+ *             opened, then drops down full-width under the bar (vertical list).
+ *             display:none (not just off-screen) keeps hidden links out of the
+ *             Tab order and away from screen readers.
+ *   >= 48rem: the button is hidden and the nav is always shown as a horizontal row.
+ * The header is sticky so navigation stays reachable on long pages.
+ */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgb(251 248 242 / 0.96);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  min-height: 4rem;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--tap-target);
+  font-family: var(--font-serif);
+  font-size: var(--text-lg);
+  font-weight: 700;
+  color: var(--color-heading);
+  text-decoration: none;
+}
+
+.logo {
+  color: var(--color-sea-700);
+}
+
+.toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--tap-target);
+  padding: var(--space-2) var(--space-3);
+  border: 2px solid var(--color-sea-700);
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--color-sea-700);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.nav {
+  display: none;
+  flex-basis: 100%; /* drops onto its own row under the bar */
+  padding-bottom: var(--space-3);
+}
+
+.nav.open {
+  display: block;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  margin: 0;
+  padding: 0;
+}
+
+@media (min-width: 48rem) {
+  .toggle {
+    display: none;
+  }
+  .nav,
+  .nav.open {
+    display: block;
+    flex-basis: auto;
+    padding-bottom: 0;
+  }
+  .list {
+    flex-direction: row;
+    gap: var(--space-2);
+  }
+}

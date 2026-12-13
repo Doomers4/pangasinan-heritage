@@ -1,0 +1,91 @@
+/*
+ * DESIGN TOKENS (Atom: Color Tokens + spacing/type scales)
+ * ---------------------------------------------------------
+ * The single source of truth for colour, type, spacing, radius and breakpoints.
+ * Components never hard-code values: they read these custom properties,
+ * so a re-brand is one edit in this file.
+ *
+ * Colour pairs used for text were checked for WCAG 2.1 AA contrast
+ * (4.5:1 normal text, 3:1 large text / UI). See src/components/atoms/ColorTokens/tokens.js
+ * for the documented ratios.
+ */
+:root {
+  /* ---- Colour: brand ---- */
+  --color-sea-900: #0b3a4a;   /* headings, footer background */
+  --color-sea-700: #0d6372;   /* primary actions, links */
+  --color-sea-500: #1f8a99;   /* decorative accents only (not for text) */
+  --color-sea-100: #e2f2f3;   /* tinted surfaces, badges */
+
+  --color-sand-50: #fbf8f2;   /* page background */
+  --color-sand-200: #eee3cb;  /* borders on sand, dividers */
+
+  --color-coral-700: #a63d1b; /* accent action, category badge text */
+  --color-coral-100: #fbe7df; /* accent tinted surface */
+
+  --color-sun-400: #f2b84b;   /* decorative highlight (not for text) */
+
+  /* ---- Colour: neutrals ---- */
+  --color-ink-900: #1c2329;   /* body text */
+  --color-ink-600: #4b5662;   /* secondary text */
+  --color-ink-300: #a9b2bb;   /* disabled / subtle borders */
+  --color-white: #ffffff;
+
+  /* ---- Colour: semantic aliases (components use these) ---- */
+  --color-bg: var(--color-sand-50);
+  --color-surface: var(--color-white);
+  --color-text: var(--color-ink-900);
+  --color-text-muted: var(--color-ink-600);
+  --color-heading: var(--color-sea-900);
+  --color-link: var(--color-sea-700);
+  --color-primary: var(--color-sea-700);
+  --color-on-primary: var(--color-white);
+  --color-accent: var(--color-coral-700);
+  --color-border: var(--color-sand-200);
+  --color-focus: #0b57d0;
+
+  /* ---- Typography (system fonts: zero font downloads on 3G) ---- */
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif;
+
+  /* Fluid type: scales smoothly between a 360px phone and a 1280px desktop. */
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: clamp(1.125rem, 1.05rem + 0.3vw, 1.25rem);
+  --text-xl: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);
+  --text-2xl: clamp(1.5rem, 1.25rem + 1vw, 2rem);
+  --text-3xl: clamp(1.875rem, 1.4rem + 2vw, 2.75rem);
+  --text-4xl: clamp(2.25rem, 1.5rem + 3.2vw, 3.75rem);
+
+  --leading-tight: 1.15;
+  --leading-normal: 1.6;
+
+  /* ---- Spacing (4px base) ---- */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+
+  /* ---- Shape & elevation ---- */
+  --radius-sm: 0.375rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1.25rem;
+  --radius-pill: 999px;
+  --shadow-sm: 0 1px 2px rgb(11 58 74 / 0.08);
+  --shadow-md: 0 6px 20px rgb(11 58 74 / 0.12);
+
+  /* ---- Layout ---- */
+  --container-max: 72rem;
+  --tap-target: 2.75rem; /* 44px minimum touch target */
+
+  /*
+   * Breakpoints (documented here; CSS custom properties cannot be used inside
+   * @media, so components repeat these literal values):
+   *   mobile:  < 40rem  (640px)   - default styles, written first (mobile-first)
+   *   tablet:  >= 40rem (640px)
+   *   desktop: >= 64rem (1024px)
+   */
+}

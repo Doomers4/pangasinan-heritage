@@ -1,0 +1,133 @@
+.page {
+  display: grid;
+  gap: var(--space-7);
+  padding-block: var(--space-6);
+}
+
+.intro,
+.level {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.demo {
+  display: grid;
+  gap: var(--space-3);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--color-border);
+}
+
+.demoHead {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.preview {
+  display: grid;
+  gap: var(--space-4);
+  padding: var(--space-3);
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+}
+
+@media (min-width: 40rem) {
+  .preview { padding: var(--space-5); }
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.stack {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.swatches {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 11rem), 1fr));
+  gap: var(--space-3);
+}
+
+.icons {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(7rem, 1fr));
+  gap: var(--space-3);
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.icons li {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  color: var(--color-sea-700);
+  font-size: var(--text-sm);
+}
+
+.icons code {
+  color: var(--color-text);
+}
+
+.imageRow {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.imageRow figure {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.imageRow figcaption {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+@media (min-width: 40rem) {
+  .imageRow {
+    grid-template-columns: 20rem 14rem;
+    align-items: start;
+  }
+}
+
+/* Card demo: the same component in a narrow and a wide container,
+   to show the container query switching layouts. */
+.cardDemo {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.cardNarrow {
+  max-width: 22rem;
+}
+
+.cardWide {
+  max-width: 44rem;
+}
+
+/* The header demo uses the full preview width, like the real header. */
+.preview:has(.headerDemo) {
+  padding: 0;
+  border: 0;
+}
+
+.headerDemo {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+/* Inside the demo the header should not stick to the viewport. */
+.headerDemo header {
+  position: static;
+}

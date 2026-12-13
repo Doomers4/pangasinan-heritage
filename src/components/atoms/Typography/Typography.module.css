@@ -1,0 +1,42 @@
+/* Sizes come from the fluid type scale in tokens.css, so headings shrink on
+   phones and grow on desktops without any media queries here. */
+.text {
+  max-width: 68ch; /* comfortable reading line length on wide screens */
+}
+
+.display,
+.h1,
+.h2,
+.h3 {
+  font-family: var(--font-serif);
+  color: var(--color-heading);
+  line-height: var(--leading-tight);
+  font-weight: 700;
+  text-wrap: balance;
+}
+
+.display { font-size: var(--text-4xl); letter-spacing: -0.01em; }
+.h1 { font-size: var(--text-3xl); }
+.h2 { font-size: var(--text-2xl); }
+.h3 { font-size: var(--text-xl); }
+
+.lead {
+  font-size: var(--text-lg);
+  line-height: var(--leading-normal);
+}
+
+.body { font-size: var(--text-base); }
+
+.small { font-size: var(--text-sm); }
+
+.eyebrow {
+  font-size: var(--text-sm);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+
+.tone-default {}
+.tone-muted { color: var(--color-text-muted); }
+.tone-inverse { color: var(--color-white); }

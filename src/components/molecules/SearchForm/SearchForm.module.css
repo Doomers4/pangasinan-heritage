@@ -1,0 +1,70 @@
+/*
+ * Responsive logic:
+ *   phone  (< 40rem): input and button stack; both are full width (easy thumb reach).
+ *   tablet+ (>= 40rem): input and button sit in one row; the input grows, the button keeps its width.
+ */
+.form {
+  display: grid;
+  gap: var(--space-2);
+  width: 100%;
+  max-width: 40rem;
+}
+
+.label {
+  font-weight: 600;
+  color: var(--color-heading);
+}
+
+.row {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.field {
+  position: relative;
+  flex: 1;
+}
+
+.icon {
+  position: absolute;
+  left: var(--space-3);
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--color-text-muted);
+  pointer-events: none;
+}
+
+.input {
+  width: 100%;
+  min-height: var(--tap-target);
+  padding: var(--space-2) var(--space-3) var(--space-2) 2.5rem;
+  border: 2px solid var(--color-ink-600); /* 3:1+ border contrast for form controls (WCAG 1.4.11) */
+  border-radius: var(--radius-pill);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+  font-size: 1rem; /* 16px stops iOS Safari zooming in on focus */
+}
+
+.input::placeholder {
+  color: var(--color-text-muted);
+}
+
+.input:focus-visible {
+  border-color: var(--color-focus);
+}
+
+.submit {
+  width: 100%;
+}
+
+@media (min-width: 40rem) {
+  .row {
+    flex-direction: row;
+    align-items: center;
+  }
+  .submit {
+    width: auto;
+  }
+}

@@ -1,0 +1,52 @@
+/*
+ * Home hero, mobile-first:
+ *   phone : text first, image below (text is the LCP content users need first)
+ *   >=64rem desktop: two columns, text left, image right
+ */
+.hero {
+  padding-block: var(--space-6) var(--space-7);
+  background:
+    radial-gradient(60rem 30rem at 100% 0%, var(--color-sea-100), transparent 70%),
+    var(--color-bg);
+}
+
+.heroInner {
+  display: grid;
+  gap: var(--space-6);
+  align-items: center;
+}
+
+.heroText {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-top: var(--space-2);
+}
+
+.heroMedia img {
+  box-shadow: var(--shadow-md);
+}
+
+@media (min-width: 64rem) {
+  .hero {
+    padding-block: var(--space-8);
+  }
+  .heroInner {
+    grid-template-columns: 1.1fr 1fr;
+    gap: var(--space-7);
+  }
+}
+
+.sectionHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-bottom: var(--space-5);
+}

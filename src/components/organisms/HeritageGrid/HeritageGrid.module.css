@@ -1,0 +1,29 @@
+/*
+ * Responsive logic: an intrinsic grid with NO media queries.
+ *   repeat(auto-fill, minmax(min(100%, 18rem), 1fr))
+ *   -> as many columns as fit while each column is at least 18rem (288px) wide.
+ *   ~360px phone   : 1 column
+ *   ~768px tablet  : 2 columns
+ *   >=1024 desktop : 3 columns (capped by the 72rem container)
+ * min(100%, 18rem) prevents horizontal scrolling on very narrow (320px) screens.
+ */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
+  gap: var(--space-5);
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.cell {
+  min-width: 0; /* lets long words wrap instead of widening the column */
+}
+
+.empty {
+  padding: var(--space-6) var(--space-4);
+  text-align: center;
+  border: 2px dashed var(--color-border);
+  border-radius: var(--radius-lg);
+  max-width: none;
+}

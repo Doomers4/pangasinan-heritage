@@ -1,0 +1,10 @@
+.image {
+  width: 100%;
+  height: auto;
+  object-fit: cover; /* crop instead of stretching when the ratio is forced */
+  background: var(--color-sea-100); /* placeholder colour while loading */
+}
+
+.rounded {
+  border-radius: var(--radius-md);
+}
